@@ -1,0 +1,59 @@
+server:
+  port: ${PORT:3000}
+
+spring:
+  application:
+    name: codehuntx-backend
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:codehuntx-backend/.env[.properties]
+
+  data:
+    mongodb:
+      uri: ${DB_CONNECT_STRING:mongodb://localhost:27017/codehuntx}
+    redis:
+      host: ${REDIS_HOST:redis-12464.crce182.ap-south-1-1.ec2.cloud.redislabs.com}
+      port: ${REDIS_PORT:12464}
+      password: ${REDIS_PASS:}
+      timeout: 5000ms
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:google-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:google-client-secret}
+            scope:
+              - email
+              - profile
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+
+jwt:
+  secret: ${JWT_KEY:verysecretkeythatisatleast32characterslongforhmacsha256algorithm}
+  expiration-ms: 3600000 # 1 hour
+  cookie-name: token
+
+judge0:
+  api-key: ${JUDGE_KEY:}
+  api-host: judge0-ce.p.rapidapi.com
+  base-url: https://judge0-ce.p.rapidapi.com
+
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+  api-key: ${CLOUDINARY_API_KEY:}
+  api-secret: ${CLOUDINARY_API_SECRET:}
+
+gemini:
+  api-key: ${GEMINI_KEY:}
+  model: gemini-1.5-flash
+  base-url: https://generativelanguage.googleapis.com/v1beta/models
+
+frontend:
+  url: ${FRONTEND_URL:http://localhost:5173}
+
+logging:
+  level:
+    com.codehuntx: DEBUG
+    org.springframework.security: INFO

@@ -1,0 +1,13 @@
+/*
+!/codehuntx-backend/
+!/day13 frontend/
+!/README.md
+!/.gitignore
+
+# Exclude build artifacts, dependencies, and secrets
+target/
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
