@@ -1,109 +1,72 @@
-💻 CodeHuntX – Full Stack Coding Practice Platform
+# 💻 CodeHuntX – Full Stack Coding Practice Platform
 
-An interactive AI-powered coding platform where developers can practice DSA, execute multi-language code in real-time, and receive intelligent feedback.
+An interactive AI-powered coding platform where developers can practice DSA, execute multi-language code in real time, watch video editorials, and receive intelligent AI debugging and optimization guidance.
 
-Features
- • Installation
- • Tech Stack
- • Future Improvements
+## ✨ Features
 
-✨ Features
-🧠 AI-Powered Code Assistance
+- **🧠 AI-Powered Doubt Solver (`Gemini AI`)**
+  - Context-aware hints, debugging help, and complexity/logic optimization tailored to the current problem.
+- **⚡ Real-Time Code Execution (`Judge0`)**
+  - Multi-language compilation and execution via RapidAPI Judge0 Batch API.
+  - Custom test case runs and full hidden test case submissions with instant results.
+- **🔐 Stateless Auth & OAuth2 (`Spring Security 6`)**
+  - JWT authentication supporting HTTP-only cookies and `Authorization: Bearer` headers.
+  - Google OAuth2 login flow and role-based access control (`USER`, `ADMIN`).
+- **🚀 Redis Token Revocation**
+  - Redis-backed JWT blocklist for secure logout and session invalidation.
+- **🎥 Video Editorials (`Cloudinary`)**
+  - Signed video uploads, resource verification, and automated thumbnail generation.
 
-AI-generated hints and solution improvements
+## 🛠 Tech Stack
 
-Smart suggestions to optimize logic
+- **Frontend:** React 19, Vite, Tailwind CSS, DaisyUI, Redux Toolkit, Monaco Editor (`day13 frontend/`)
+- **Backend:** Java 17+, Spring Boot 3.3, Spring Security 6, Spring Data MongoDB, Spring Data Redis (`codehuntx-backend/`)
+- **Database:** MongoDB
+- **Integrations:** Judge0 API, Redis, Cloudinary, Google Gemini AI, JWT, Google OAuth2
 
-Beginner-friendly explanations
+## 📦 Installation & Setup
 
-⚡ Real-Time Code Execution
+### 1. Clone the repository
+```bash
+git clone https://github.com/surajpal9440/CodeHuntX..git
+cd codehuntx-main
+```
 
-Multi-language support
+### 2. Run the Java Backend (`codehuntx-backend/`)
+```powershell
+cd codehuntx-backend
+Copy-Item .env.example .env
+```
+Fill in your environment variables in `codehuntx-backend/.env` (automatically loaded by `application.yml`).
 
-Judge0 API integration
+Then build and run with Maven:
+```powershell
+mvn clean package -DskipTests
+java -jar target\codehuntx-backend-0.0.1-SNAPSHOT.jar
+```
+Or run directly via Spring Boot:
+```powershell
+mvn clean spring-boot:run
+```
+The backend runs on `http://localhost:3000`. See [codehuntx-backend/README.md](codehuntx-backend/README.md) for Windows Maven wrapper and IDE instructions.
 
-Custom test case execution
-
-Instant output & error handling
-
-🔐 Secure Authentication
-
-JWT-based login & signup
-
-Protected routes
-
-Secure user session management
-
-🚀 Performance Optimized
-
-Redis caching for faster API responses
-
-Efficient backend architecture
-
-🎥 Learning Support
-
-Video editorials managed via Cloudinary
-
-Structured coding practice flow
-
-🛠 Tech Stack
-Frontend
-
-React
-
-Tailwind / CSS
-
-Backend
-
-Node.js
-
-Express.js
-
-Database
-
-MongoDB
-
-Other Integrations
-
-Judge0 API (Code Execution)
-
-Redis (Caching)
-
-Cloudinary (Media Storage)
-
-JWT (Authentication)
-
-📦 Installation
-# Clone repository
-git clone https://github.com/surajpal9440/codehuntx.git
-
-# Navigate to project
-cd codehuntx
-
-# Install backend dependencies
+### 3. Run the React Frontend (`day13 frontend/`)
+In a second terminal:
+```powershell
+cd "day13 frontend"
 npm install
-
-# Start server
 npm run dev
+```
+The frontend runs on `http://localhost:5173`.
 
-For frontend:
+## 🚀 Future Improvements
 
-cd client
-npm install
-npm start
-🚀 Future Improvements
+- 🏆 Contest Mode
+- 📊 User Progress Analytics
+- 🌍 Leaderboard System
+- 🤖 Advanced AI Debugging
+- 🧪 Interview Simulation Mode
 
-🏆 Contest Mode
-
-📊 User Progress Analytics
-
-🌍 Leaderboard System
-
-🤖 Advanced AI Debugging
-
-🧪 Interview Simulation Mode
-
-📄 License
+## 📄 License
 
 This project is licensed under the MIT License.
-
